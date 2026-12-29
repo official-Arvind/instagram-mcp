@@ -1,18 +1,31 @@
 """
-Entry point for running the Instagram MCP server as a CLI command.
-Usage: instagram-mcp
+Entry point for running the Instagram Control MCP server.
+Usage:
+    instagram-mcp
+    python -m instagram_mcp_server
 """
-import os
-import sys
+
+import argparse
+
+from instagram_mcp_server import __version__
 
 
-def main():
-    # Ensure the package directory is in sys.path when called as CLI
-    pkg_dir = os.path.dirname(os.path.abspath(__file__))
-    if pkg_dir not in sys.path:
-        sys.path.insert(0, pkg_dir)
+def main(argv: list[str] | None = None) -> None:
+    """Parse CLI flags, restore any saved session, and run the MCP server."""
+    parser = argparse.ArgumentParser(
+        prog="instagram-mcp",
+        description="Instagram Control MCP Server (68 tools via FastMCP + instagrapi).",
+    )
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
+    )
+    parser.parse_args(argv)
 
-    from instagram_mcp_server.mcp_server import mcp
+    from instagram_mcp_server.mcp_server import ig, mcp
+
+    ig.ensure_initialized()
     mcp.run()
 
 

@@ -1,21 +1,32 @@
 [build-system]
-requires = ["setuptools>=61", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "instagram-mcp-server"
-version = "1.0.0"
-description = "MCP Server for full Instagram account control via AI agents — 68+ tools built with FastMCP + instagrapi"
+version = "1.1.0"
+description = "MCP Server for full Instagram account control via AI agents — 68 tools built with FastMCP + instagrapi"
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
 authors = [
-  { name = "official-Arvind", email = "stararvindgaming@gmail.com" }
+  { name = "official-Arvind", email = "stararvindgaming@gmail.com" },
 ]
 keywords = [
-  "instagram", "mcp", "model-context-protocol", "ai", "automation",
-  "fastmcp", "instagrapi", "claude", "cursor", "social-media"
+  "instagram",
+  "mcp",
+  "model-context-protocol",
+  "ai",
+  "automation",
+  "fastmcp",
+  "instagrapi",
+  "claude",
+  "cursor",
+  "social-media",
 ]
 classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
@@ -32,10 +43,20 @@ dependencies = [
   "requests>=2.31.0",
 ]
 
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-asyncio>=0.24.0",
+  "ruff>=0.8.0",
+  "build>=1.2.0",
+  "twine>=5.0.0",
+]
+
 [project.urls]
 Homepage = "https://github.com/official-Arvind/instagram-mcp"
 Repository = "https://github.com/official-Arvind/instagram-mcp"
 Issues = "https://github.com/official-Arvind/instagram-mcp/issues"
+Changelog = "https://github.com/official-Arvind/instagram-mcp/blob/master/CHANGELOG.md"
 
 [project.scripts]
 instagram-mcp = "instagram_mcp_server.__main__:main"
@@ -46,3 +67,16 @@ include = ["instagram_mcp_server*"]
 
 [tool.setuptools.package-data]
 instagram_mcp_server = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "BLE"]
+ignore = ["E501"]

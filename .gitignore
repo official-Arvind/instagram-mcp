@@ -12,18 +12,23 @@ venv/
 env/
 ENV/
 
-# Instagram Session (NEVER commit this - contains your login tokens!)
+# Instagram Session (NEVER commit — contains your login cookies!)
 instagram_session.json
-*.json
-!package.json
+.instagram_mcp_session.json
+*_session.json
+test_session.json
 
 # Temp / uploaded / downloaded media files
 *.tmp
 temp_*
 downloads/
+instagram_mcp_downloads/
 
-# Test images
+# Test images & caches
 test_post.png
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
 # Editor / IDE
 .vscode/
